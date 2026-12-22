@@ -6,21 +6,41 @@
 <meta name="robots" content="noindex">
 <title>Takenwekker</title>
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; background: #0b2b33; color: #f6f1e7; font: 18px/1.55 system-ui, sans-serif; }
-  main { max-width: 38rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
-  h1 { margin: 0 0 1rem; font-size: 2.25rem; font-weight: 300; line-height: 1.2; }
-  h2 { margin: 2.25rem 0 .5rem; color: #ffc53d; font-size: 1.1rem; font-weight: 600; }
-  p { margin: 0 0 1rem; }
-  a { color: #ffc53d; }
-  .knop { display: inline-block; padding: .85rem 1.5rem; border-radius: 16px; background: #ffc53d;
-    color: #1f1700; font-weight: 600; text-decoration: none; }
-  .zacht { margin-top: 2.5rem; color: #a9c5c9; }
+  :root { color-scheme: light dark; --blad: #fff; --inkt: #111c36; --zacht: #55617e;
+    --knop: #111c36; --op-knop: #fff; --link: #2459d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --blad: #0e1329; --inkt: #f3f5ff; --zacht: #a6b0d1; --knop: #ffcb52;
+      --op-knop: #1d1400; --link: #ffcb52; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--blad); color: var(--inkt); font: 18px/1.55 system-ui, sans-serif; }
+  header { position: relative; overflow: hidden; padding: 3.5rem 1rem 12.5rem;
+    background: linear-gradient(#27459f, #6566be 45%, #ee8f8b 82%, #ffd08c); }
+  header::before { content: ""; position: absolute; left: 70%; bottom: 5.5rem; width: 5.5rem; height: 5.5rem;
+    border-radius: 50%; background: linear-gradient(#fff6d8, #ffc94d); box-shadow: 0 0 6rem 2rem #ffe9b066; }
+  header svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 9.5rem; }
+  h1 { position: relative; max-width: 38rem; margin: 0 auto; padding: 0 .5rem; color: #fff;
+    font-size: clamp(1.75rem, 8.5vw, 2.5rem); font-weight: 800; line-height: 1.15; }
+  main { position: relative; margin-top: -2rem; padding: 2rem 1rem 4rem; border-radius: 2rem 2rem 0 0;
+    background: var(--blad); }
+  main > * { max-width: 38rem; margin: 0 auto 1rem; padding: 0 .5rem; }
+  h2 { margin: 2.25rem auto .5rem; font-size: 1.2rem; font-weight: 750; }
+  a { color: var(--link); }
+  code { font-size: .9em; }
+  .knop { display: block; padding: 1.1rem 1.5rem; border-radius: 2rem; background: var(--knop);
+    color: var(--op-knop); font-size: 1.15rem; font-weight: 700; text-align: center; text-decoration: none; }
+  .zacht { margin-top: 2.5rem; color: var(--zacht); }
 </style>
 </head>
 <body>
-<main>
+<header>
+  <svg viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#d9808f" d="M0 240 L0 40 L20 35 L40 31 L60 26 L80 23 L100 19 L120 16 L140 14 L160 12 L180 11 L200 10 L220 10 L240 10 L260 11 L280 12 L300 14 L320 15 L340 18 L360 20 L380 23 L400 26 L420 30 L440 33 L460 36 L480 40 L500 43 L520 47 L540 50 L560 53 L580 56 L600 59 L620 62 L640 65 L660 67 L680 69 L700 72 L720 74 L740 75 L760 77 L780 79 L800 81 L820 82 L840 84 L860 86 L880 88 L900 90 L920 92 L940 94 L960 96 L980 99 L1000 101 L1020 104 L1040 107 L1060 111 L1080 114 L1100 118 L1120 122 L1140 125 L1160 129 L1180 133 L1200 137 L1200 240Z"/>
+    <path fill="#8a62a8" d="M0 240 L0 197 L20 204 L40 210 L60 216 L80 221 L100 225 L120 228 L140 230 L160 231 L180 232 L200 231 L220 230 L240 229 L260 226 L280 223 L300 220 L320 216 L340 213 L360 209 L380 205 L400 201 L420 197 L440 194 L460 191 L480 188 L500 185 L520 183 L540 180 L560 178 L580 176 L600 174 L620 172 L640 170 L660 168 L680 165 L700 162 L720 159 L740 156 L760 152 L780 147 L800 143 L820 138 L840 133 L860 128 L880 123 L900 118 L920 113 L940 108 L960 104 L980 101 L1000 98 L1020 96 L1040 94 L1060 94 L1080 94 L1100 96 L1120 98 L1140 101 L1160 105 L1180 110 L1200 116 L1200 240Z"/>
+  </svg>
   <h1>Takenwekker</h1>
+</header>
+<main>
   <p>Android-app die op een tijd die je zelf kiest je hele scherm vult met je taken van vandaag uit
     Google Tasks, net als een wekker.</p>
   <p>Zet je een tijd in de titel van een taak, zoals “Kapper 14:30”, dan komt die taak op dat moment
